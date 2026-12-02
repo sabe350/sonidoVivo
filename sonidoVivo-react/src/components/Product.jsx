@@ -2,13 +2,16 @@ import React, { useEffect, useState } from 'react'
 import Related from './Related'
 import ProductService from '../services/ProductService'
 import { useCart } from '../context/CartContext';
+import { AuthContext, useAuth } from '../context/AuthContext'
+import { Button } from 'react-bootstrap';
 
 
 export function Product1() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
     
     useEffect(() => {
         ProductService.getProductsById('GA001').then(response => {
@@ -50,9 +53,15 @@ export function Product1() {
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange='0' min= '1'  style={{maxWidth: '64px'}} />
                             {products && products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -70,6 +79,7 @@ export function Product12() {
         const [products, setProducts]=useState();
         const [cantidad, setCantidad] = useState(1)
         const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
     
     useEffect(() => {
         ProductService.getProductsById('GA002').then(response => {
@@ -109,10 +119,16 @@ export function Product12() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -128,9 +144,10 @@ export function Product12() {
 
 export function Product13() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
     
     useEffect(() => {
         ProductService.getProductsById('GA003').then(response => {
@@ -169,10 +186,16 @@ export function Product13() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -188,9 +211,10 @@ export function Product13() {
 
 export function Product14() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
     
     useEffect(() => {
         ProductService.getProductsById('GA004').then(response => {
@@ -229,10 +253,16 @@ export function Product14() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -248,9 +278,10 @@ export function Product14() {
 
 export function Product15() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('GA005').then(response => {
@@ -289,10 +320,16 @@ export function Product15() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -308,9 +345,10 @@ export function Product15() {
 
 export function Product2() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('GE001').then(response => {
@@ -349,10 +387,16 @@ export function Product2() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -368,9 +412,10 @@ export function Product2() {
 
 export function Product21() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('GE002').then(response => {
@@ -409,10 +454,16 @@ export function Product21() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -428,9 +479,10 @@ export function Product21() {
 
 export function Product22() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('GE003').then(response => {
@@ -470,10 +522,16 @@ export function Product22() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -489,9 +547,10 @@ export function Product22() {
 
 export function Product23() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
     
     useEffect(() => {
         ProductService.getProductsById('GE004').then(response => {
@@ -531,10 +590,16 @@ export function Product23() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -550,9 +615,10 @@ export function Product23() {
 
 export function Product24() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('GE005').then(response => {
@@ -592,10 +658,16 @@ export function Product24() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -611,9 +683,10 @@ export function Product24() {
 
 export function Product3() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('BA001').then(response => {
@@ -652,10 +725,16 @@ export function Product3() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -671,9 +750,10 @@ export function Product3() {
 
 export function Product31() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('BA002').then(response => {
@@ -712,10 +792,16 @@ export function Product31() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -731,9 +817,10 @@ export function Product31() {
 
 export function Product32() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('BA003').then(response => {
@@ -772,10 +859,16 @@ export function Product32() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -791,9 +884,10 @@ export function Product32() {
 
 export function Product4() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('BT001').then(response => {
@@ -832,10 +926,16 @@ export function Product4() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -851,9 +951,10 @@ export function Product4() {
 
 export function Product41() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('BT002').then(response => {
@@ -892,10 +993,16 @@ export function Product41() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -911,9 +1018,10 @@ export function Product41() {
 
 export function Product42() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('BT003').then(response => {
@@ -952,10 +1060,16 @@ export function Product42() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -971,9 +1085,10 @@ export function Product42() {
 
 export function Product43() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('BT004').then(response => {
@@ -1012,10 +1127,16 @@ export function Product43() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -1031,9 +1152,10 @@ export function Product43() {
 
 export function Product44() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('BT005').then(response => {
@@ -1072,10 +1194,16 @@ export function Product44() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -1091,9 +1219,10 @@ export function Product44() {
 
 export function Product5() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('TC001').then(response => {
@@ -1132,10 +1261,16 @@ export function Product5() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -1151,9 +1286,10 @@ export function Product5() {
 
 export function Product51() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('TC002').then(response => {
@@ -1192,10 +1328,16 @@ export function Product51() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -1210,9 +1352,10 @@ export function Product51() {
 }
 export function Product52() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('TC003').then(response => {
@@ -1251,10 +1394,16 @@ export function Product52() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -1270,9 +1419,10 @@ export function Product52() {
 
 export function Product53() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('TC004').then(response => {
@@ -1311,10 +1461,16 @@ export function Product53() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -1330,9 +1486,10 @@ export function Product53() {
 
 export function Product6() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('AM001').then(response => {
@@ -1371,10 +1528,16 @@ export function Product6() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -1390,9 +1553,10 @@ export function Product6() {
 
 export function Product61() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('AM002').then(response => {
@@ -1432,10 +1596,16 @@ export function Product61() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -1451,9 +1621,10 @@ export function Product61() {
 
 export function Product62() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('AM003').then(response => {
@@ -1493,10 +1664,16 @@ export function Product62() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -1512,9 +1689,10 @@ export function Product62() {
 
 export function Product63() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('AM004').then(response => {
@@ -1554,10 +1732,16 @@ export function Product63() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -1573,9 +1757,10 @@ export function Product63() {
 
 export function Product7() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('MI001').then(response => {
@@ -1614,10 +1799,16 @@ export function Product7() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -1633,9 +1824,10 @@ export function Product7() {
 
 export function Product71() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('MI002').then(response => {
@@ -1674,10 +1866,16 @@ export function Product71() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -1693,9 +1891,10 @@ export function Product71() {
 
 export function Product72() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('MI003').then(response => {
@@ -1734,10 +1933,16 @@ export function Product72() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -1753,9 +1958,10 @@ export function Product72() {
 
 export function Product73() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('MI004').then(response => {
@@ -1794,10 +2000,16 @@ export function Product73() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -1813,9 +2025,10 @@ export function Product73() {
 
 export function Product8() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('PE001').then(response => {
@@ -1854,10 +2067,16 @@ export function Product8() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -1873,9 +2092,10 @@ export function Product8() {
 
 export function Product81() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('PE002').then(response => {
@@ -1914,10 +2134,16 @@ export function Product81() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -1933,9 +2159,10 @@ export function Product81() {
 
 export function Product82() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('PE003').then(response => {
@@ -1974,10 +2201,16 @@ export function Product82() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -1993,9 +2226,10 @@ export function Product82() {
 
 export function Product83() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('PE004').then(response => {
@@ -2034,10 +2268,16 @@ export function Product83() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -2053,9 +2293,10 @@ export function Product83() {
 
 export function Product84() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('PE005').then(response => {
@@ -2094,10 +2335,16 @@ export function Product84() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -2113,9 +2360,10 @@ export function Product84() {
 
 export function Product85() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('PE006').then(response => {
@@ -2154,10 +2402,16 @@ export function Product85() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -2173,9 +2427,10 @@ export function Product85() {
 
 export function Product9() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('AC001').then(response => {
@@ -2214,10 +2469,16 @@ export function Product9() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -2233,9 +2494,10 @@ export function Product9() {
 
 export function Product91() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('AC002').then(response => {
@@ -2274,10 +2536,16 @@ export function Product91() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -2293,9 +2561,10 @@ export function Product91() {
 
 export function Product92() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('AC003').then(response => {
@@ -2334,10 +2603,16 @@ export function Product92() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="num" defaultValue={'1'} onChange='0' min= '1'  style="max-width: 3rem"/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -2353,9 +2628,10 @@ export function Product92() {
 
 export function Product93() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('AC004').then(response => {
@@ -2394,10 +2670,16 @@ export function Product93() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -2413,9 +2695,10 @@ export function Product93() {
 
 export function Product94() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('AC005').then(response => {
@@ -2454,10 +2737,16 @@ export function Product94() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -2473,9 +2762,10 @@ export function Product94() {
 
 export function Product95() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('AC006').then(response => {
@@ -2514,10 +2804,16 @@ export function Product95() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange='0' min= '1'  max={products?.srock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -2533,9 +2829,10 @@ export function Product95() {
 
 export function Product96() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('AC007').then(response => {
@@ -2574,10 +2871,16 @@ export function Product96() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -2593,9 +2896,10 @@ export function Product96() {
 
 export function Product97() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('AC008').then(response => {
@@ -2634,10 +2938,16 @@ export function Product97() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -2653,9 +2963,10 @@ export function Product97() {
 
 export function Product98() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('AC009').then(response => {
@@ -2694,10 +3005,16 @@ export function Product98() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -2713,9 +3030,10 @@ export function Product98() {
 
 export function Product99() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('AC010').then(response => {
@@ -2754,10 +3072,16 @@ export function Product99() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="num" defaultValue={'1'} onChange='0' min= '1'  style="max-width: 3rem"/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -2773,9 +3097,10 @@ export function Product99() {
 
 export function Product10() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('ES001').then(response => {
@@ -2814,10 +3139,16 @@ export function Product10() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -2833,9 +3164,10 @@ export function Product10() {
 
 export function Product101() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
 
     useEffect(() => {
         ProductService.getProductsById('ES002').then(response => {
@@ -2874,10 +3206,16 @@ export function Product101() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -2934,10 +3272,16 @@ export function Product102() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -2953,9 +3297,10 @@ export function Product102() {
 
 export function Product103() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()
     
     useEffect(() => {
         ProductService.getProductsById('ES004').then(response => {
@@ -2994,10 +3339,16 @@ export function Product103() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
@@ -3013,9 +3364,10 @@ export function Product103() {
 
 export function Product104() {
 
-    const [products, setProducts]=useState();
-    const [cantidad, setCantidad] = useState(1)
-    const {addToCart, openCart} = useCart()    
+        const [products, setProducts]=useState();
+        const [cantidad, setCantidad] = useState(1)
+        const {addToCart, openCart} = useCart()
+        const {isAuthenticated, logout} = useAuth()    
     
     useEffect(() => {
         ProductService.getProductsById('ES005').then(response => {
@@ -3054,10 +3406,16 @@ export function Product104() {
                         </div>
                         <div className="d-flex mb-3">
                             <input className="form-control text-center me-3" id="cantidad" type="number" defaultValue={'1'} onChange={e => setCantidad(Math.max(1, Number(e.target.value) || 1))} min= '1'  max={products?.stock} style={{maxWidth: '64px'}}/>
-                            {products?.stock > 0 ? (
-                                <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
-                                Añadir al carrito
-                                </button>
+                            {products && products?.stock > 0 ? (
+                                !isAuthenticated ? (
+                                    <Button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" href="login.html">
+                                        Añadir al carrito
+                                    </Button>
+                                ) : (
+                                    <button className="btn btn-outline-light bg-primary flex-shrink-0" type="button" onClick={handleAdd}>
+                                        Añadir al carrito
+                                    </button>
+                                )
                             ) : <a className="btn btn-secondary bg-dark" disabled="">No disponible</a>}
                         </div>
                         <p className="mb-1">Descripcion</p>
