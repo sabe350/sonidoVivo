@@ -54,7 +54,7 @@ export function Cart({ isOpen }: CartProps){
                     <span>${total.toLocaleString("es-CL")}</span>
                 </div>
                 <div>
-                <Button className="btn btn-outline-light mt-auto bg-primary" type="button" aria-expanded="false" href="cart.html">Comprar</Button>
+                <Button className="btn btn-outline-light mt-auto bg-primary" type="button" aria-expanded="false" href="/cart.html">Comprar</Button>
                 </div>
                 </div>
             </Offcanvas.Body>

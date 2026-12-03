@@ -18,10 +18,11 @@ import Result from './components/Result'
 function App() {
   return (
     <>
+    <BrowserRouter>
     <AuthProvider>
     <CartProvider>
     <Header />
-      <BrowserRouter>
+
         <Routes>
           <Route index element = {<Home/>}/>
           <Route path='/index.html' element = {<Home/>}/>
@@ -90,15 +91,16 @@ function App() {
           <Route path='/prodpage103.html' element = {<Product102/>}/>
           <Route path='/prodpage104.html' element = {<Product103/>}/>
           <Route path='/prodpage105.html' element = {<Product104/>}/>
-          <Route path='api' element={<ProductList/>}/>
-          <Route path='api/add' element={<ProductForm/>}/>
-          <Route path='api/edit/:id' element={<ProductForm/>}/>
+          <Route path='/productos' element = {<ProductList/>}/>
+          <Route path='/productos/add' element={<ProductForm/>}/>
+          <Route path='/productos/edit/:id' element={<ProductForm/>}/>
           <Route path='result' element={<Result/>}/>
         </Routes>
-      </BrowserRouter>
+      
     <Footer />
   </CartProvider>
   </AuthProvider>
+  </BrowserRouter>
     </>
   )
 }

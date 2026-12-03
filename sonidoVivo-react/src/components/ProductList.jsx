@@ -28,7 +28,7 @@ const ProductList = () =>{
     return(
         <div>
             <h2>Listado de productos</h2>
-            <Link to="/api/add">Agregar producto nuevo</Link>
+            <Link to="/productos/add">Agregar producto nuevo</Link>
             <table>
                 <thead>
                     <tr>

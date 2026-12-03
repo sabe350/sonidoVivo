@@ -32,7 +32,7 @@ const ProductForm = () => {
         const request = idParam
             ? ProductService.updateProducts(idParam, producto)
             : ProductService.createProducts(producto);
-        request.then(() => navigate("/api/"));
+        request.then(() => navigate("/productos/"));
     };
 
     return(

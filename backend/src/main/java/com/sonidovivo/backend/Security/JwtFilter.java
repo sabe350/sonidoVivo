@@ -1,6 +1,8 @@
 package com.sonidovivo.backend.Security;
 
 import java.io.IOException;
+
+import com.sonidovivo.backend.Service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;

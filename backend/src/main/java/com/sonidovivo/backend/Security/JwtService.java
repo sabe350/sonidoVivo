@@ -11,9 +11,10 @@ public class JwtService {
 
     private final String SECRET="12a1101dKykczpWXofifO4FHbfgT3c3nLptrKPUM9wEOOqwYLyTYU233ZUj2";
 
-    public String generatedToken(String correo){
+    public String generatedToken(String correo, String rol){
         return Jwts.builder()
                 .setSubject(correo)
+                .claim("rol", rol)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis()+86400000))
                 .signWith(SignatureAlgorithm.HS256, SECRET)

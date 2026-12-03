@@ -39,7 +39,7 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
 
-        String token = jwtService.generatedToken(user.getCorreo());
+        String token = jwtService.generatedToken(user.getCorreo(), user.getRole().name());
         return ResponseEntity.ok(new AuthResponse(token));
     }
 }
