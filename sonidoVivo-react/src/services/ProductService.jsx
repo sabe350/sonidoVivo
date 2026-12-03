@@ -4,15 +4,12 @@ const BASE_URL='/api/products';
 
 const api = axios.create();
 
-console.log("CARGADO ProductService nuevo");
 
 api.interceptors.request.use(config => {
     const token = localStorage.getItem("token");
-    console.log("INTERCEPTOR", config.method, config.url, "hay token:", !!token);
     if (token) {
         config.headers.Authorization = `Bearer ${token}`;
     }
-    console.log("Authorization agregado:", !!config.headers.Authorization);
     return config;
 });
 
